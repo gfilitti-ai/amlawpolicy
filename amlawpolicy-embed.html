@@ -1,0 +1,26 @@
+<!--
+  Paste this into a CODE BLOCK on amlawpolicy.com where you want the wire to appear.
+  Replace GHUSER and REPO below with your GitHub username and repository name.
+  It pulls the latest headlines into your page on every visit (and refreshes every 10
+  minutes), so it always looks native to your site — no iframe, no redirect.
+
+  Works on Squarespace (Business plan+ code block), WordPress (Custom HTML block),
+  Wix (Embed > Custom Code), or any site builder that allows a raw HTML/JS block.
+-->
+<div id="alp-wire" style="text-align:center;font-family:Arial,Helvetica,sans-serif;color:#888;">Loading the latest headlines&hellip;</div>
+<script>
+(function () {
+  var URL = "https://GHUSER.github.io/REPO/embed_sections.html"; // <-- edit this
+  function load() {
+    fetch(URL + "?t=" + Date.now())
+      .then(function (r) { return r.text(); })
+      .then(function (html) { document.getElementById("alp-wire").innerHTML = html; })
+      .catch(function () {
+        document.getElementById("alp-wire").innerHTML =
+          "Headlines are updating — please check back in a moment.";
+      });
+  }
+  load();
+  setInterval(load, 600000); // re-pull every 10 minutes
+})();
+</script>
