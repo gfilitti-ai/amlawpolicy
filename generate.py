@@ -9,10 +9,15 @@ Beats (in scope):
      election and takings law, the "who decides" fights.
   2. Lawfare & the DOJ          — indictments, prosecutions, sentencings, major trials,
      rule-of-law stories.
-  3. New York                   — Mamdani, Hochul, the socialist machine, NYPD, city hall.
-  4. Civil Rights & Free Speech — affirmative action / DEI / SFFA, First Amendment,
+  3. New York                   — Hochul, City Hall, the City Council, NYPD, Albany, other
+     local officials and elections (Mamdani and the DSA have their own sections below).
+  4. Zohran Mamdani             — his mayoralty, official actions, appointments, agenda,
+     campaign, and the legal/political fights centered on him.
+  5. Democratic Socialists of America — the DSA as org and movement: chapters, endorsements,
+     candidates and elected members, platform, socialist-left electoral activity.
+  6. Civil Rights & Free Speech — affirmative action / DEI / SFFA, First Amendment,
      campus speech, censorship-vs-civil-rights.
-  5. National Security & Foreign Policy — domestic terrorism, China, Russia, cartels,
+  7. National Security & Foreign Policy — domestic terrorism, China, Russia, cartels,
      the border, foreign influence and cyber, PLUS Iran and Middle-East geopolitics
      (nuclear diplomacy, strikes, sanctions, regional security, Gulf-state diplomacy,
      and Israel as a foreign-policy / military actor).
@@ -86,6 +91,8 @@ SECTIONS = [
     ("Courts",   "COURTS &amp; THE CONSTITUTION"),
     ("Lawfare",  "LAWFARE &amp; THE DOJ"),
     ("NewYork",  "NEW YORK"),
+    ("Mamdani",  "ZOHRAN MAMDANI"),
+    ("DSA",      "DEMOCRATIC SOCIALISTS OF AMERICA"),
     ("Rights",   "CIVIL RIGHTS &amp; FREE SPEECH"),
     ("Security", "NATIONAL SECURITY &amp; FOREIGN POLICY"),
 ]
@@ -127,16 +134,25 @@ QUERIES = [
     "attorney general lawsuit",
     "prosecutors charge",
     "bribery OR fraud indictment",
-    # --- New York ---
-    "Zohran Mamdani",
-    "Mamdani mayor New York",
+    # --- New York (general; Mamdani & DSA have their own blocks below) ---
     "Kathy Hochul",
     "New York City mayor",
     "New York City Council",
     "NYPD policy OR lawsuit",
     "New York state legislature Albany",
-    "New York Democratic Socialists",
     "New York City politics",
+    # --- Zohran Mamdani ---
+    "Zohran Mamdani",
+    "Mayor Mamdani",
+    "Mamdani mayor New York",
+    "Mamdani administration OR policy OR appointment",
+    "Mamdani campaign OR agenda",
+    # --- Democratic Socialists of America ---
+    "Democratic Socialists of America",
+    "DSA endorsement OR candidate",
+    "Democratic Socialists election",
+    "DSA socialist elected official",
+    "New York Democratic Socialists",
     # --- Civil Rights & Free Speech ---
     "affirmative action ruling OR lawsuit",
     "DEI lawsuit OR ban",
@@ -238,15 +254,23 @@ or civil-rights matter, New York politics, or national security), you MUST inclu
 top, and prefer the most significant such story for the siren. IGNORE [FILITTI] items \
 that are clearly off-beat, and IGNORE any that fall under the hard exclusion below.
 
-THE BEAT - five sections. Tag every selected story with exactly one:
+THE BEAT - seven sections. Tag every selected story with exactly one:
 - "Courts"   = Supreme Court and appellate decisions, dissents, oral arguments, \
 constitutional doctrine, election/redistricting law, takings/eminent domain, religious \
 liberty, gun rights, executive-power and separation-of-powers fights, major injunctions.
 - "Lawfare"  = federal and state indictments, prosecutions, grand juries, sentencings, \
 pleas, verdicts, corruption/bribery/fraud/RICO cases, special-counsel matters, \
 attorney-general actions, high-profile criminal trials, rule-of-law stories.
-- "NewYork"  = New York City and State politics and governance: Mamdani, Hochul, the \
-City Council, City Hall, the NYPD, Albany, the socialist/DSA left, local elections.
+- "NewYork"  = New York City and State politics and governance NOT primarily about \
+Mamdani or the DSA: Hochul, the City Council, City Hall, the NYPD, Albany, other local \
+officials, agencies, and elections.
+- "Mamdani"  = Zohran Mamdani specifically - his mayoralty and tenure, official actions, \
+appointments, policy agenda, campaign, budget and legislative fights, and any coverage \
+centered on him personally.
+- "DSA"      = the Democratic Socialists of America as an organization and movement - \
+its national and local chapters, endorsements, candidates and elected members (other \
+than Mamdani himself), platform and resolutions, internal politics, and socialist-left \
+electoral activity anywhere in the country.
 - "Rights"   = civil rights and free speech: affirmative action, DEI, Students for Fair \
 Admissions, First Amendment and campus-speech disputes, censorship, discrimination \
 suits, Title VI / Title IX enforcement, equal protection.
@@ -257,9 +281,12 @@ Iranian nuclear diplomacy, strikes and sanctions, regional security, hostage and
 ceasefire diplomacy, Gulf-state relations, and Israel as a foreign-policy and military \
 actor.
 
-When a story could fit two sections, pick the one that best captures WHY it matters (a \
-New York mayor's indictment is "Lawfare" if the story is the prosecution, "NewYork" if \
-the story is the politics; use judgment).
+When a story could fit two sections, pick the one that best captures WHY it matters. \
+Specific routing: a story primarily about Mamdani goes in "Mamdani", not "NewYork", even \
+when it also touches city government. A story about the DSA organization or its other \
+candidates/members goes in "DSA". When a story involves BOTH Mamdani and the DSA, tag it \
+"Mamdani" if he is the primary subject, otherwise "DSA". A New York mayor's indictment is \
+"Lawfare" if the story is the prosecution; use judgment.
 
 HARD EXCLUSION (never include - these belong to the sibling site or are out of lane):
 - Antisemitism and anti-Jewish hate INCIDENTS: attacks, assaults, vandalism, \
@@ -341,7 +368,8 @@ INCLUDE_KW = [
     "judge", "lawsuit", "sued", "injunction", "constitution", "amendment",
     "indict", "prosecut", "charged", "convicted", "sentenced", "trial", "verdict",
     "doj", "justice department", "grand jury", "special counsel", "attorney general",
-    "mamdani", "hochul", "nypd", "city council", "affirmative action", "dei",
+    "mamdani", "zohran", "democratic socialist", "dsa", "hochul", "nypd",
+    "city council", "affirmative action", "dei",
     "first amendment", "free speech", "civil rights", "discrimination", "censor",
     "national security", "espionage", "cartel", "sanctions", "terror",
     "iran", "israel", "middle east", "nuclear", "hamas", "hezbollah", "airstrike",
@@ -388,8 +416,12 @@ def _relevant(title):
 # tag. The LLM path assigns sections directly; this is only a backstop. Precedence is
 # deliberate: New York politics first, then the more specific lanes, courts as default.
 _SECTION_HINTS = [
-    ("NewYork", ["mamdani", "hochul", "nypd", "city council", "city hall", "albany",
-                 "cuomo", "mayor adams", "state assembly", "state senate", "dsa",
+    # Mamdani and DSA are checked FIRST so their stories are not swept into NewYork.
+    ("Mamdani", ["mamdani", "zohran"]),
+    ("DSA", ["democratic socialists", "democratic socialist", " dsa ", " dsa-",
+             "dsa endorse", "socialist caucus", "socialists of america"]),
+    ("NewYork", ["hochul", "nypd", "city council", "city hall", "albany",
+                 "cuomo", "mayor adams", "state assembly", "state senate",
                  "new york city", "new york state"]),
     ("Security", ["national security", "espionage", "spy ", "spying", "sanctions",
                   "cartel", "border", "cyberattack", "foreign influence",

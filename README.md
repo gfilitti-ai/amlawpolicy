@@ -10,12 +10,16 @@ brain. Runs on your Mac every 4 hours; you paste the result into amlawpolicy.com
    queries) plus direct beat feeds (DOJ, SCOTUSblog, Courthouse News, Volokh Conspiracy,
    Election Law Blog, Just Security, THE CITY, Gothamist, NY Post Metro, The Hill,
    National Review, Reason). No API key needed for this step.
-2. **Curates** with Claude (Opus 4.8) across five beats, tagging each story with a
+2. **Curates** with Claude (Opus 4.8) across seven beats, tagging each story with a
    section and ranking by significance, then picking one story for the 🚨 SIREN:
    - **Courts & the Constitution** — SCOTUS/appellate rulings, dissents, doctrine,
      election & takings law, separation-of-powers fights.
    - **Lawfare & the DOJ** — indictments, prosecutions, sentencings, major trials.
-   - **New York** — Mamdani, Hochul, the socialist machine, NYPD, City Hall.
+   - **New York** — Hochul, City Hall, the City Council, NYPD, Albany (Mamdani and the
+     DSA have their own sections).
+   - **Zohran Mamdani** — his mayoralty, actions, appointments, agenda, campaign.
+   - **Democratic Socialists of America** — the DSA org and movement: chapters,
+     endorsements, candidates and elected members, socialist-left electoral activity.
    - **Civil Rights & Free Speech** — affirmative action / DEI / SFFA, First Amendment,
      campus speech, censorship.
    - **National Security & Foreign Policy** — domestic terrorism, China, Russia,
