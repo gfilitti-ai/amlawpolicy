@@ -239,6 +239,18 @@ EXCLUDE_KW = [
     "synagogue", "holocaust denial", "jewish cemetery", "kosher",
 ]
 
+# Hard kill list for specific stories that defeat the age gate: aggregators (Yahoo
+# especially) sometimes re-publish a months-old article under a fresh date, so its
+# "true" publish date looks current. Case-insensitive substrings, matched against both
+# the headline and the link (Bing redirect URLs keep the target slug readable). Prune
+# entries once the re-served copies stop circulating.
+BLOCKED_STORIES = [
+    # June 2025 US strike on Iran's nuclear sites, re-served by Yahoo dated Aug 2026:
+    "us-obliterates-iranian-main-nuclear",   # Yahoo URL slug
+    "132652213",                             # Yahoo article id
+    "obliterates iranian main nuclear",      # headline of the re-served copy
+]
+
 SYSTEM = """\
 You are the editor of "American Law & Policy", a no-frills news wire that tracks the \
 law, the courts, and politics as covered by legal analyst Gerard Filitti. You are given \
@@ -326,6 +338,12 @@ this day" pieces, "year in review" summaries, re-reports of old rulings, polls, 
 trials. IN SCOPE, by contrast, is a genuinely NEW step in an older matter reported now: \
 an appeal filed, a ruling handed down, a new indictment, a plea, a verdict, a \
 sentencing. When unsure whether the underlying development is recent, leave it out.
+
+RE-DATED STORIES: Aggregators sometimes re-publish an old article under a fresh date, \
+so a listed age can lie. If a headline reports as breaking a major event you know from \
+your own knowledge happened well in the past (for example, the June 2025 US strikes on \
+Iran's nuclear sites), it is a re-dated copy: EXCLUDE it no matter how recent its \
+listed age looks, and never make it the siren.
 """
 
 SCHEMA = {
@@ -406,6 +424,14 @@ def _excluded(text):
     return any(k in t for k in EXCLUDE_KW)
 
 
+def _blocked(title, link):
+    """True if the story is on the hard kill list (re-dated old news)."""
+    raw = (title + " " + link).lower()
+    # Also match punctuation-stripped text, so quote marks in a headline
+    # ("US 'Obliterates' ...") can't dodge a phrase entry.
+    return any(k in raw or k in _norm(raw) for k in BLOCKED_STORIES)
+
+
 def _relevant(title):
     """Keep broad-outlet feed items only if the headline is on the law/politics beat."""
     t = title.lower()
@@ -483,6 +509,9 @@ def gather():
                 source = getattr(src, "title", "") if src else ""
             if not source and broad:
                 source = feed_title           # RSS titles lack the "- Publisher" suffix
+            # Kill list: known re-dated old stories the age gate can't catch.
+            if _blocked(title, link):
+                continue
             # Guaranteed boundary: never carry sibling-site / Middle-East topics.
             if _excluded(title):
                 continue
